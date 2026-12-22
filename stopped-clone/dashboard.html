@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Stopped.gg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">STOPPED<span class="dot">.GG</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Recursos</a></li>
+        <li><a href="products.html">Produtos</a></li>
+        <li><a class="active" href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="user-pill" href="dashboard.html"><i class="fa-solid fa-circle-user"></i> <span id="dashUserNameTop">Conta</span></a>
+        <button class="btn btn-ghost btn-sm" id="dashLogout">Sair</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="dash-shell">
+        <aside class="dash-side reveal visible">
+          <div class="dash-user">
+            <div class="avatar" id="dashAvatar">U</div>
+            <div>
+              <div class="name" id="dashUserName">Usuário</div>
+              <div class="mail" id="dashUserEmail">email@local</div>
+            </div>
+          </div>
+          <nav class="side-nav">
+            <button class="side-link active"><i class="fa-solid fa-house"></i> Visão geral</button>
+            <a class="side-link" href="products.html"><i class="fa-solid fa-bag-shopping"></i> Produtos</a>
+            <button class="side-link" onclick="document.getElementById('purchasesList').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-download"></i> Minhas entregas</button>
+            <button class="side-link" id="dashLogoutSide"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+          </nav>
+        </aside>
+
+        <div class="dash-main">
+          <p class="eyebrow reveal visible">Dashboard</p>
+          <h1 class="page-title reveal visible">Suas entregas</h1>
+          <p class="muted reveal visible">Produtos liberados na sua conta local. Baixe o arquivo a qualquer momento.</p>
+
+          <div class="dash-stats reveal visible">
+            <div class="dash-stat"><div class="stat-num" id="statCount">0</div><div class="stat-label">Produtos</div></div>
+            <div class="dash-stat"><div class="stat-num" id="statStatus">Novo</div><div class="stat-label">Status</div></div>
+            <div class="dash-stat"><div class="stat-num">Auto</div><div class="stat-label">Entrega</div></div>
+          </div>
+
+          <div class="panel reveal visible">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-box-open"></i> Meus produtos</h3>
+              <button class="btn btn-ghost btn-sm" id="clearPurchases"><i class="fa-solid fa-trash"></i> Limpar</button>
+            </div>
+            <div id="purchasesList" class="purchases-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>© 2025 STOPPED. Todos os direitos reservados.</span>
+      <a class="btn btn-outline btn-sm" href="products.html">Ver produtos</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    // sync top name + side logout without touching main app logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const s = JSON.parse(localStorage.getItem('stopped_session') || 'null');
+      if (s && document.getElementById('dashUserNameTop')) document.getElementById('dashUserNameTop').textContent = s.username;
+      const side = document.getElementById('dashLogoutSide');
+      if (side) side.addEventListener('click', () => document.getElementById('dashLogout').click());
+    });
+  </script>
+</body>
+</html>

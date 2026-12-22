@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Produtos - Stopped.gg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">STOPPED<span class="dot">.GG</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Recursos</a></li>
+        <li><a class="active" href="products.html">Produtos</a></li>
+        <li><a href="#" onclick="return false;">ToS</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="link-muted" href="login.html">Logar</a>
+        <a class="btn btn-primary btn-sm" href="register.html">Registrar</a>
+        <div class="flag"><img src="https://stopped.gg/assets/svgs/br.svg" alt="BR" onerror="this.style.display='none'"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow reveal visible">Produtos</p>
+      <h1 class="page-title reveal visible">Descubra nossa coleção exclusiva</h1>
+      <p class="muted reveal visible">Ferramentas e cheats para os principais jogos do mercado</p>
+      <div class="badges-row reveal visible">
+        <span class="pill"><i class="fa-solid fa-truck-fast"></i> Entrega Automática</span>
+        <span class="pill"><i class="fa-solid fa-headset"></i> Suporte 24/7</span>
+        <span class="pill"><i class="fa-solid fa-shield-halved"></i> Seguro</span>
+      </div>
+      <div class="catalog-layout">
+        <aside class="sidebar reveal visible">
+          <h3>Categorias</h3>
+          <button class="cat active" data-cat="all">Todas as Categorias <span>8</span></button>
+          <button class="cat" data-cat="fivem-external">FiveM External <span>3</span></button>
+          <button class="cat" data-cat="fivem-bypass">FiveM Bypass <span>2</span></button>
+          <button class="cat" data-cat="fivem-spoofer">FiveM Spoofer <span>1</span></button>
+          <button class="cat" data-cat="others">Others <span>2</span></button>
+        </aside>
+        <div>
+          <div class="catalog-meta"><span id="countLabel">8 produtos encontrados</span></div>
+          <div id="productGrid" class="product-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>© 2025 STOPPED. Todos os direitos reservados.</span>
+      <a class="btn btn-outline btn-sm" href="dashboard.html">Começar</a>
+    </div>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
